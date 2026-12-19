@@ -29,7 +29,11 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 # --- NÚCLEO ESTRUCTURAL Y CONFIGURACIÓN ---
 ELI_KEY_DEFAULT = 0.310519870000000
-st.set_page_config(page_title="INDEXPROD // Gestión Avanzada + Snippertrayector", layout="wide")
+st.set_page_config(
+    page_title="INDEXPROD // Gestión de Identidad",
+    page_icon="📦",
+    layout="wide",
+)
 
 # -------------------------------------------------------------------------
 # MONITOREO DE RELOJ DUAL (SIDEBAR): FECHA ACTUAL (GDL) VS. FECHA SOBERANA (TBE 4.1)
