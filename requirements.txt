@@ -15,7 +15,7 @@ numpy>=1.26.0
 # Generación y Procesamiento de Códigos QR e Imágenes
 qrcode[pil]>=7.4.2
 Pillow>=10.0.0
-opencv-python>=4.9.0.80
+opencv-python-headless
 
 # Decodificación de Códigos de Barras y QR
 # NOTA: En macOS requiere biblioteca de sistema: brew install zbar
