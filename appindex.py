@@ -35,6 +35,161 @@ st.set_page_config(
     layout="wide",
 )
 
+# --- ESTILO MOCKUP CHRONOMEDIC / KERNEL M0 (OSCURO + CIAN ELÉCTRICO + AZUL SÓLIDO) ---
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-canvas: #050b11;
+    --bg-panel: #08121c;
+    --bg-input: #060e16;
+    --border-subtle: #162a3d;
+    --border-active: #00f0ff;
+    --text-primary: #e6f1f8;
+    --text-muted: #7f9bb3;
+    --accent-cyan: #00f0ff;
+    --accent-blue: #2589ff;
+    --accent-green: #00e676;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"],
+.stApp {
+    background-color: #050b11 !important;
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.05), transparent 38%),
+        radial-gradient(circle at 88% 92%, rgba(37, 137, 255, 0.06), transparent 42%) !important;
+    color: #e6f1f8 !important;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #060e17 !important;
+    border-right: 1px solid #162a3d !important;
+}
+
+html, body, [class*="st-"], p, label, span, div, li, caption, small {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: #dbe9f4 !important;
+}
+
+h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
+    color: #f0f8ff !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Barra superior de pestañas tipo consola técnica */
+[data-baseweb="tab-list"] {
+    gap: 6px !important;
+    background-color: #071019 !important;
+    border: 1px solid #162a3d !important;
+    border-radius: 6px !important;
+    padding: 6px !important;
+}
+
+[data-baseweb="tab"] {
+    background-color: #091521 !important;
+    color: #8fb0c9 !important;
+    border: 1px solid #162a3d !important;
+    border-radius: 4px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em;
+    padding: 8px 14px !important;
+}
+
+[data-baseweb="tab"]:hover {
+    border-color: #00f0ff !important;
+    color: #00f0ff !important;
+}
+
+[aria-selected="true"][data-baseweb="tab"] {
+    background-color: #0b2233 !important;
+    color: #00f0ff !important;
+    border: 1px solid #00f0ff !important;
+    box-shadow: inset 0 -2px 0 #00f0ff !important;
+}
+
+/* Contenedores, formularios y tablas */
+[data-testid="stForm"], [data-testid="stExpander"], .stDataFrame, [data-testid="stFileUploaderDropzone"] {
+    background-color: #08121c !important;
+    border: 1px solid #162a3d !important;
+    border-radius: 6px !important;
+    padding: 10px !important;
+}
+
+/* Inputs, selectboxes y textareas */
+input, textarea, [data-baseweb="select"] > div, [data-baseweb="input"] > div {
+    background-color: #060e16 !important;
+    color: #e6f1f8 !important;
+    border: 1px solid #1a3147 !important;
+    border-radius: 4px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.85rem !important;
+}
+
+input:focus, textarea:focus {
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35) !important;
+}
+
+/* Botones principales estilo consola (cian / azul sólido) */
+button, .stButton > button, .stDownloadButton > button, [data-testid="stBaseButton-formSubmit"] > button {
+    background-color: #00f0ff !important;
+    color: #041018 !important;
+    border: 1px solid #00f0ff !important;
+    border-radius: 4px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 16px !important;
+    transition: all 0.14s ease-in-out;
+}
+
+button:hover, .stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stBaseButton-formSubmit"] > button:hover {
+    background-color: #2589ff !important;
+    border-color: #2589ff !important;
+    color: #ffffff !important;
+}
+
+/* Alertas */
+[data-testid="stAlert"] {
+    background-color: #081521 !important;
+    border: 1px solid #18364d !important;
+    border-left: 3px solid #00f0ff !important;
+    border-radius: 4px !important;
+}
+
+/* Métricas */
+[data-testid="stMetric"] {
+    background-color: #08121c !important;
+    border: 1px solid #162a3d !important;
+    border-radius: 4px !important;
+    padding: 10px 14px !important;
+}
+
+code, pre, [data-testid="stCodeBlock"] {
+    font-family: 'JetBrains Mono', monospace !important;
+    color: #00e676 !important;
+    background-color: #061018 !important;
+    border: 1px solid #162a3d !important;
+    border-radius: 4px !important;
+}
+
+hr {
+    border: none !important;
+    height: 1px !important;
+    background-color: #162a3d !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # -------------------------------------------------------------------------
 # MONITOREO DE RELOJ DUAL (SIDEBAR): FECHA ACTUAL (GDL) VS. FECHA SOBERANA (TBE 4.1)
 # -------------------------------------------------------------------------
@@ -510,7 +665,31 @@ if "backend" not in st.session_state:
 st.session_state["inventory_ledger"] = cargar_ledger_db()
 backend = st.session_state["backend"]
 
-st.title("📦 INDEXPROD: Sistema de Gestión de Identidad // Ley de Torres")
+# Cabecera estilo consola (inspirada en el mockup CHRONOMEDIC // KERNEL M0)
+hdr_l, hdr_r = st.columns([3, 1])
+with hdr_l:
+    st.markdown(
+        """
+        <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:#08121c; border:1px solid #162a3d; border-radius:6px;">
+            <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.35rem; color:#f0f8ff; letter-spacing:0.08em;">INDEXPROD</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:#00f0ff;">// KERNEL M0 • LEY DE TORRES</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with hdr_r:
+    st.markdown(
+        f"""
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:12px 14px; background:#08121c; border:1px solid #162a3d; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:0.78rem;">
+            <span style="color:#00e676;">● SYS.SEC_OK</span>
+            <span style="color:#7f9bb3;">|</span>
+            <span style="color:#e6f1f8;">{dt_actual_gdl.strftime('%H:%M:%S')} GDL</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+st.markdown("")
 
 # --- DEFINICIÓN DE PESTAÑAS DUALES Y EXTENDIDAS ---
 tabs = st.tabs([
