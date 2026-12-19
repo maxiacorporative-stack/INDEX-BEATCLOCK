@@ -1,0 +1,29 @@
+# ==============================================================================
+# Dependencias del Proyecto Bridgezamu (INDEXPROD // Hermes // Ley Torres)
+# ==============================================================================
+
+# Framework Web y Dashboard
+streamlit>=1.35.0
+
+# Seguridad y Criptografía (AES-256-GCM, HKDF, SHA256)
+cryptography>=42.0.0
+
+# Procesamiento y Análisis de Datos
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Generación y Procesamiento de Códigos QR e Imágenes
+qrcode[pil]>=7.4.2
+Pillow>=10.0.0
+opencv-python>=4.9.0.80
+
+# Decodificación de Códigos de Barras y QR
+# NOTA: En macOS requiere biblioteca de sistema: brew install zbar
+# En Ubuntu/Debian: sudo apt-get install libzbar0
+pyzbar>=0.1.9
+
+# Generación de Reportes PDF Profesionales
+reportlab>=4.1.0
+
+# Visualización Ondular y Gráficas de Señales (march.py)
+matplotlib>=3.8.0
