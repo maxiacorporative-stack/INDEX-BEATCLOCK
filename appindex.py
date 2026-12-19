@@ -35,7 +35,7 @@ st.set_page_config(
     layout="wide",
 )
 
-# --- ESTILO MOCKUP CHRONOMEDIC / KERNEL M0 (OSCURO + CIAN ELÉCTRICO + AZUL SÓLIDO) ---
+# --- ESTILO MOCKUP CHRONOMEDIC / KERNEL M0 (AZUL TURQUESA + CONTRASTE EN RECUADROS) ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -45,12 +45,12 @@ st.markdown("""
     --bg-panel: #08121c;
     --bg-input: #060e16;
     --border-subtle: #162a3d;
-    --border-active: #00f0ff;
-    --text-primary: #e6f1f8;
-    --text-muted: #7f9bb3;
-    --accent-cyan: #00f0ff;
+    --border-active: #22d3ee;
+    --text-turquoise: #38e8ff;
+    --text-turquoise-soft: #7ceeff;
+    --accent-cyan: #22d3ee;
     --accent-blue: #2589ff;
-    --accent-green: #00e676;
+    --accent-green: #22e5a0;
 }
 
 [data-testid="stAppViewContainer"],
@@ -58,9 +58,9 @@ st.markdown("""
 .stApp {
     background-color: #050b11 !important;
     background-image:
-        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.05), transparent 38%),
-        radial-gradient(circle at 88% 92%, rgba(37, 137, 255, 0.06), transparent 42%) !important;
-    color: #e6f1f8 !important;
+        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.06), transparent 38%),
+        radial-gradient(circle at 88% 92%, rgba(37, 137, 255, 0.07), transparent 42%) !important;
+    color: #38e8ff !important;
 }
 
 [data-testid="stSidebar"] {
@@ -70,13 +70,13 @@ st.markdown("""
 
 html, body, [class*="st-"], p, label, span, div, li, caption, small {
     font-family: 'Space Grotesk', sans-serif !important;
-    color: #dbe9f4 !important;
+    color: #38e8ff !important;
 }
 
 h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
     font-family: 'Space Grotesk', sans-serif !important;
     font-weight: 700 !important;
-    color: #f0f8ff !important;
+    color: #67f0ff !important;
     text-transform: uppercase;
     letter-spacing: 0.06em;
 }
@@ -92,7 +92,7 @@ h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
 
 [data-baseweb="tab"] {
     background-color: #091521 !important;
-    color: #8fb0c9 !important;
+    color: #5bc6dc !important;
     border: 1px solid #162a3d !important;
     border-radius: 4px !important;
     font-family: 'JetBrains Mono', monospace !important;
@@ -103,15 +103,15 @@ h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
 }
 
 [data-baseweb="tab"]:hover {
-    border-color: #00f0ff !important;
-    color: #00f0ff !important;
+    border-color: #38e8ff !important;
+    color: #8cf3ff !important;
 }
 
 [aria-selected="true"][data-baseweb="tab"] {
-    background-color: #0b2233 !important;
-    color: #00f0ff !important;
-    border: 1px solid #00f0ff !important;
-    box-shadow: inset 0 -2px 0 #00f0ff !important;
+    background-color: #0b2436 !important;
+    color: #67f0ff !important;
+    border: 1px solid #38e8ff !important;
+    box-shadow: inset 0 -2px 0 #38e8ff !important;
 }
 
 /* Contenedores, formularios y tablas */
@@ -125,23 +125,28 @@ h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
 /* Inputs, selectboxes y textareas */
 input, textarea, [data-baseweb="select"] > div, [data-baseweb="input"] > div {
     background-color: #060e16 !important;
-    color: #e6f1f8 !important;
+    color: #5ceeff !important;
     border: 1px solid #1a3147 !important;
     border-radius: 4px !important;
     font-family: 'JetBrains Mono', monospace !important;
     font-size: 0.85rem !important;
 }
 
-input:focus, textarea:focus {
-    border-color: #00f0ff !important;
-    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35) !important;
+input::placeholder, textarea::placeholder {
+    color: #3b8ea3 !important;
+    opacity: 0.9 !important;
 }
 
-/* Botones principales estilo consola (cian / azul sólido) */
+input:focus, textarea:focus {
+    border-color: #38e8ff !important;
+    box-shadow: 0 0 0 1px rgba(56, 232, 255, 0.35) !important;
+}
+
+/* Botones principales estilo consola (turquesa / azul sólido) */
 button, .stButton > button, .stDownloadButton > button, [data-testid="stBaseButton-formSubmit"] > button {
-    background-color: #00f0ff !important;
-    color: #041018 !important;
-    border: 1px solid #00f0ff !important;
+    background-color: #18d8ec !important;
+    color: #04131b !important;
+    border: 1px solid #38e8ff !important;
     border-radius: 4px !important;
     font-family: 'JetBrains Mono', monospace !important;
     font-size: 0.78rem !important;
@@ -152,18 +157,35 @@ button, .stButton > button, .stDownloadButton > button, [data-testid="stBaseButt
     transition: all 0.14s ease-in-out;
 }
 
-button:hover, .stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stBaseButton-formSubmit"] > button:hover {
-    background-color: #2589ff !important;
-    border-color: #2589ff !important;
-    color: #ffffff !important;
+button *, .stButton > button *, .stDownloadButton > button *, [data-testid="stBaseButton-formSubmit"] > button * {
+    color: #04131b !important;
 }
 
-/* Alertas */
-[data-testid="stAlert"] {
-    background-color: #081521 !important;
-    border: 1px solid #18364d !important;
-    border-left: 3px solid #00f0ff !important;
+button:hover, .stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stBaseButton-formSubmit"] > button:hover {
+    background-color: #2589ff !important;
+    border-color: #5ceeff !important;
+    color: #e6fbff !important;
+}
+
+button:hover *, .stButton > button:hover *, .stDownloadButton > button:hover *, [data-testid="stBaseButton-formSubmit"] > button:hover * {
+    color: #e6fbff !important;
+}
+
+/* Alertas y recuadros de estado (fondo oscuro turquesa-petróleo para evitar texto perdido en blanco) */
+[data-testid="stAlert"],
+[data-testid="stNotification"],
+div[data-baseweb="notification"] {
+    background-color: #081b28 !important;
+    color: #7cf2ff !important;
+    border: 1px solid #1e526b !important;
+    border-left: 3px solid #38e8ff !important;
     border-radius: 4px !important;
+}
+
+[data-testid="stAlert"] *,
+[data-testid="stNotification"] *,
+div[data-baseweb="notification"] * {
+    color: #7cf2ff !important;
 }
 
 /* Métricas */
@@ -174,11 +196,15 @@ button:hover, .stButton > button:hover, .stDownloadButton > button:hover, [data-
     padding: 10px 14px !important;
 }
 
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+    color: #5ceeff !important;
+}
+
 code, pre, [data-testid="stCodeBlock"] {
     font-family: 'JetBrains Mono', monospace !important;
-    color: #00e676 !important;
-    background-color: #061018 !important;
-    border: 1px solid #162a3d !important;
+    color: #5cf5d8 !important;
+    background-color: #06131c !important;
+    border: 1px solid #16374a !important;
     border-radius: 4px !important;
 }
 
@@ -502,7 +528,7 @@ def crear_pdf_reporte_consolidado(ledger_data, sucursal_filtro, usuario_actual):
         fontSize=14,
         leading=16,
         alignment=1,
-        textColor=colors.black
+        textColor=colors.HexColor("#063b4d")
     )
 
     sub_style = ParagraphStyle(
@@ -512,7 +538,7 @@ def crear_pdf_reporte_consolidado(ledger_data, sucursal_filtro, usuario_actual):
         fontSize=9,
         leading=12,
         alignment=1,
-        textColor=colors.HexColor("#333333")
+        textColor=colors.HexColor("#0d5c75")
     )
 
     cell_header_style = ParagraphStyle(
@@ -521,7 +547,7 @@ def crear_pdf_reporte_consolidado(ledger_data, sucursal_filtro, usuario_actual):
         fontSize=8,
         leading=10,
         alignment=1,
-        textColor=colors.white
+        textColor=colors.HexColor("#e6fbff")
     )
 
     cell_body_style = ParagraphStyle(
@@ -529,7 +555,7 @@ def crear_pdf_reporte_consolidado(ledger_data, sucursal_filtro, usuario_actual):
         fontName='Helvetica',
         fontSize=8,
         leading=10,
-        textColor=colors.black
+        textColor=colors.HexColor("#072a36")
     )
 
     cell_center_style = ParagraphStyle(
@@ -599,13 +625,13 @@ def crear_pdf_reporte_consolidado(ledger_data, sucursal_filtro, usuario_actual):
 
     t = Table(table_data, colWidths=col_widths, repeatRows=1)
     t.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#2980b9")),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#0e7490")),
         ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
         ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
         ('TOPPADDING', (0, 0), (-1, -1), 4),
-        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor("#DDDDDD")),
-        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor("#F9F9F9")]),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor("#99d5e3")),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.HexColor("#f4fcff"), colors.HexColor("#e3f5fa")]),
     ]))
 
     elements.append(t)
@@ -631,11 +657,11 @@ def crear_pdf_reporte_consolidado(ledger_data, sucursal_filtro, usuario_actual):
         def draw_page_number(self, page_count):
             self.saveState()
             self.setFont("Helvetica", 8)
-            self.setFillColor(colors.HexColor("#505050"))
+            self.setFillColor(colors.HexColor("#0d5c75"))
             page_width, page_height = letter
 
             # Línea divisora
-            self.setStrokeColor(colors.HexColor("#C8C8C8"))
+            self.setStrokeColor(colors.HexColor("#7fc8d9"))
             self.setLineWidth(0.5)
             self.line(28, 50, page_width - 28, 50)
 
@@ -671,8 +697,8 @@ with hdr_l:
     st.markdown(
         """
         <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:#08121c; border:1px solid #162a3d; border-radius:6px;">
-            <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.35rem; color:#f0f8ff; letter-spacing:0.08em;">INDEXPROD</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:#00f0ff;">// KERNEL M0 • LEY DE TORRES</span>
+            <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.35rem; color:#67f0ff; letter-spacing:0.08em;">INDEXPROD</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:#38e8ff;">// KERNEL M0 • LEY DE TORRES</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -681,9 +707,9 @@ with hdr_r:
     st.markdown(
         f"""
         <div style="display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:12px 14px; background:#08121c; border:1px solid #162a3d; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:0.78rem;">
-            <span style="color:#00e676;">● SYS.SEC_OK</span>
-            <span style="color:#7f9bb3;">|</span>
-            <span style="color:#e6f1f8;">{dt_actual_gdl.strftime('%H:%M:%S')} GDL</span>
+            <span style="color:#22e5a0;">● SYS.SEC_OK</span>
+            <span style="color:#2b7d94;">|</span>
+            <span style="color:#7ceeff;">{dt_actual_gdl.strftime('%H:%M:%S')} GDL</span>
         </div>
         """,
         unsafe_allow_html=True,
